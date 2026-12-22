@@ -89,9 +89,13 @@ async function init() {
   document.getElementById("site-nombre-footer").textContent = SITE_CONFIG.nombreSitio;
   document.getElementById("site-eslogan").textContent = I18N.pickLocalized(SITE_CONFIG.eslogan);
   document.getElementById("site-ciudad").textContent = SITE_CONFIG.ciudad;
-  document.getElementById("site-email").textContent = SITE_CONFIG.email;
-  document.getElementById("site-email").href = `mailto:${SITE_CONFIG.email}`;
-  document.getElementById("footer-whatsapp").href = `https://wa.me/${SITE_CONFIG.whatsapp}`;
+  const emailLink = document.getElementById("site-email");
+  if (emailLink) {
+    emailLink.textContent = SITE_CONFIG.email;
+    emailLink.href = `mailto:${SITE_CONFIG.email}`;
+  }
+  const whatsappLink = document.getElementById("footer-whatsapp");
+  if (whatsappLink) whatsappLink.href = `https://wa.me/${SITE_CONFIG.whatsapp}`;
 
   const grid = document.getElementById("grid");
   const destacadoWrap = document.getElementById("destacado-wrap");
